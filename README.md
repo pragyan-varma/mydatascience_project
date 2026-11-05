@@ -22,6 +22,22 @@ so the tournament can be replayed from any point.
 **Historical vault** — each nation's World Cup record: appearances, W/D/L, goals, win
 rate, and goals per edition.
 
+## Scope
+
+**Who it's for.** Someone following the 2026 World Cup who wants outcome probabilities
+grounded in historical results rather than punditry — a fan filling out a bracket, or a
+sports-analytics hobbyist. These are assumed users, not researched ones; see
+[Assumptions](ROADMAP.md#assumptions).
+
+**In scope.** Senior men's international matches. Win/draw/loss probabilities for any
+pairing, tournament advancement odds, and historical World Cup records.
+
+**Out of scope.** Exact scorelines, player-level modeling, club football, women's
+international football (not in the source dataset), and betting odds or recommendations.
+
+**Project docs.** [Roadmap](ROADMAP.md) · [Decision log](docs/decisions.md) ·
+[Backlog](https://github.com/pragyan-varma/mydatascience_project/issues)
+
 ## Model performance
 
 Evaluated on a chronological holdout — the most recent 10% of matches (4,950 games from
@@ -57,8 +73,8 @@ Ratings are recorded *before* each match is played, so a training row never cont
 information derived from the result it's predicting.
 
 **Model.** A Random Forest (300 trees, max depth 8, min leaf size 20) over three
-features: both pre-match Elo ratings and a neutral-venue flag. Outputs calibrated
-three-way probabilities.
+features: both pre-match Elo ratings and a neutral-venue flag. Outputs
+three-way win/draw/loss probabilities.
 
 **Simulator.** The 12 groups are reconstructed from the fixture list using a graph
 connected-components pass, and the Round-of-32 bracket skeleton is rebuilt from the real
@@ -84,6 +100,9 @@ The dataset comes from Kaggle, which needs API credentials. Create a token at
 mkdir -p ~/.kaggle && mv ~/Downloads/kaggle.json ~/.kaggle/
 chmod 600 ~/.kaggle/kaggle.json
 ```
+
+If Kaggle gives you an API token string instead of a `kaggle.json` file, save the token
+to `~/.kaggle/access_token` (also `chmod 600`) or set it as `KAGGLE_API_TOKEN`.
 
 Then download the data, train the model, and launch:
 
